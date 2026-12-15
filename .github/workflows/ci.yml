@@ -47,6 +47,7 @@ jobs:
       - name: build mainline kernel and xfstests
         run: |
           cp ${HOME}/rapido/kernel/selftest.defconfig .config
+          ./scripts/config --disable CPU_MITIGATIONS
           make olddefconfig
           cat .config
           make -j$(nproc)
